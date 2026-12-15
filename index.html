@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#edf2fb">
+<title>Timewarp 2026</title>
+<style>
+:root{color-scheme:light;--bg:#edf2fb;--panel:#ffffff;--line:#d4ddeb;--text:#17233b;--muted:#4d5c73;--accent:#294dbe;--ink:#ffffff;--red:#bb2946}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 35% -10%,#d8e5ff 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.45 system-ui,sans-serif;min-height:100vh}button,input,select{font:inherit}button,select,.download{min-height:44px;border:1px solid var(--line);border-radius:10px;background:#f4f7fd;color:var(--text);padding:8px 14px;font-weight:650;cursor:pointer}button:hover:not(:disabled),.download:hover{border-color:var(--accent)}button:disabled{opacity:.43;cursor:default}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
+.shell{max-width:1420px;margin:auto;padding:0 clamp(14px,4vw,54px) 36px}.top{display:flex;align-items:center;gap:11px;padding:27px 0 22px;margin-bottom:14px;border-bottom:1px solid var(--line)}.brand{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:12px;background:var(--accent);color:var(--ink)}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.storage{display:grid;gap:2px;margin-left:auto;text-align:right}.private,.save{color:var(--muted);font-size:12px}h1{font-size:clamp(24px,4vw,39px);letter-spacing:-.045em;line-height:1.1;margin:0}
+.months{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:14px}.month{display:flex;align-items:center;justify-content:space-between;gap:5px;background:#f9fbff;text-align:left;padding:9px 12px}.month[aria-pressed=true]{background:#e6eeff;color:#193475;border-color:#5b79d2}.month small{font-size:11px;color:var(--muted)}.month i{width:7px;height:7px;border-radius:50%;background:#8996ad;flex:none}.month[data-photo=true] i{background:#294dbe}.month span{display:block}.month .short{display:none}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 324px;gap:14px;align-items:start}.studio,.card{border:1px solid var(--line);border-radius:15px;background:var(--panel);overflow:hidden}.bar,.controls{display:flex;align-items:center;gap:8px;min-height:53px;padding:9px 13px}.bar strong{font-size:13px}.readout{margin-left:auto;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}.live{display:inline-block;width:7px;height:7px;border-radius:50%;background:#78879e;margin-right:7px}.live.on{background:#23805d}.screen{position:relative;aspect-ratio:16/9;background:#e5edf8;overflow:hidden}.screen canvas{display:block;width:100%;height:100%;object-fit:contain}.idle{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:18px;background:radial-gradient(ellipse at 50% 60%,#fbfdff 0,transparent 72%),repeating-linear-gradient(0deg,transparent 0 31px,#9db1d038 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,#9db1d038 31px 32px),#e5edfa}.idle.photo{background:#f4f8ffd6}.idle svg{width:34px;height:34px;color:var(--accent);margin-bottom:8px}.idle strong{font-size:19px}.idle p{margin:4px 0 0;color:#4d5c73;font-size:13px}.rec-indicator{position:absolute;top:10px;left:10px;background:#fff1f3f5;border:1px solid #d38c9a;border-radius:8px;padding:6px 10px;font-weight:700;color:#9f1d39;font-size:12px}.controls{flex-wrap:wrap;border-top:1px solid var(--line);padding:12px}.primary{background:var(--accent);border-color:var(--accent);color:var(--ink)}.record{margin-left:auto}.record:not(:disabled){color:#a2203d}.record::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:7px}.record[aria-pressed=true]::before{border-radius:1px}.download{display:inline-flex;align-items:center;text-decoration:none}
+.notice{min-height:21px;margin:9px 3px 0;color:var(--muted);font-size:13px}.notice.error{color:#9f1d39}.settings{display:grid;gap:10px}.card{padding:14px}.card h2{font-size:15px;margin:0 0 9px;letter-spacing:-.015em}.photo-name,.hint{margin:5px 0;color:var(--muted);font-size:12px;overflow-wrap:anywhere}.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.row button{flex:1;padding-inline:8px}.row + .row{margin-top:7px}.upload{width:100%}.sliders{display:grid;gap:2px}.slider{display:grid;grid-template-columns:72px minmax(0,1fr) 40px;align-items:center;gap:8px;min-height:33px;font-size:12px}.slider input{accent-color:var(--accent);width:100%;margin:0;height:29px;cursor:pointer}.slider output{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.text-button{padding:0 4px;min-height:34px;border:0;background:none;color:var(--accent);font-size:12px}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:15px;width:min(920px,calc(100vw - 24px));padding:16px;max-height:95dvh;overflow:auto}dialog::backdrop{background:#2637538c}.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.compare figure{margin:0;min-width:0}.compare figcaption{font-size:12px;color:var(--muted);margin-bottom:4px}.compare img{display:block;width:100%;height:min(50dvh,430px);object-fit:contain;background:#e5edf8;border-radius:7px}dialog h2{margin:0;font-size:19px}dialog .row{justify-content:flex-end}dialog .row button{flex:none}
+@media(max-width:950px){.workspace{grid-template-columns:minmax(0,1fr) 275px}.private{font-size:11px}}
+@media(max-width:720px){.workspace{grid-template-columns:1fr}.settings{grid-template-columns:1fr 1fr}.room{grid-column:1/-1}.top{padding:14px 0}.months{gap:5px}.month{padding:7px;min-height:48px}.month .long{display:none}.month .short{display:block}.slider{min-height:43px}.controls select{max-width:100%}}
+@media(max-width:414px){.storage .private{display:none}.settings{grid-template-columns:1fr}.room{grid-column:auto}.compare{gap:5px}.compare img{height:32dvh}.record{margin-left:0}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="top"><span class="brand"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="12" r="3"/></svg></span><h1>Timewarp 2026</h1><div class="storage"><span id="save" class="save">Loading presets…</span><span class="private">Photos and recordings stay on this device</span></div></header>
+  <nav id="months" class="months" aria-label="Month presets"></nav>
+  <div class="workspace">
+    <section aria-label="Camera preview and recording">
+      <div class="studio">
+        <div class="bar"><strong><span class="live" id="live"></span><span id="previewLabel">Preview</span></strong><span class="readout" id="readout">Camera off</span></div>
+        <div class="screen">
+          <canvas id="preview" width="960" height="540" aria-label="Composited camera preview"></canvas>
+          <div class="idle" id="idle"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="5" width="13" height="14" rx="3"/><path d="m15.5 9 5-3v12l-5-3"/></svg><strong>Camera is off</strong><p>Start the camera to preview this scene.</p></div>
+          <span class="rec-indicator" id="recTimer" hidden></span>
+        </div>
+        <div class="controls">
+          <button class="primary" id="camera">Start camera</button>
+          <select id="device" aria-label="Camera"><option value="front">Front / default camera</option><option value="rear">Rear camera</option></select>
+          <button class="record" id="record" disabled aria-pressed="false">Record</button>
+          <a class="download" id="download" hidden>Download video</a>
+        </div>
+      </div>
+      <p class="notice" id="notice" role="status"></p>
+    </section>
+    <aside class="settings" aria-label="Preset settings">
+      <section class="card room">
+        <h2>Room photo</h2>
+        <button class="upload" id="upload">Upload room photo</button>
+        <input type="file" id="photoFile" accept="image/*" hidden>
+        <p class="photo-name" id="photoName">No photo uploaded for this month.</p>
+        <div class="row"><button id="review" disabled>Review cleanup</button><button id="remove" disabled>Remove photo</button></div>
+      </section>
+      <section class="card">
+        <div class="section-head"><h2>Room framing</h2><button class="text-button" id="resetFrame">Reset</button></div>
+        <div id="framing" class="sliders"></div>
+      </section>
+      <section class="card">
+        <div class="section-head"><h2>Camera look</h2><button class="text-button" id="resetLook">Reset</button></div>
+        <div id="look" class="sliders"></div>
+      </section>
+    </aside>
+  </div>
+</main>
+<video id="inputVideo" muted playsinline hidden></video>
+<dialog id="photoDialog" aria-labelledby="photoTitle">
+  <div class="section-head"><h2 id="photoTitle">Room photo cleanup</h2><button class="text-button" id="closePhoto">Close</button></div>
+  <p class="hint" id="photoStatus" role="status"></p>
+  <div class="compare">
+    <figure><figcaption>Original</figcaption><img id="originalPreview" alt="Original uploaded room"></figure>
+    <figure><figcaption>Cleaned preview</figcaption><img id="cleanPreview" alt="Proposed room background"></figure>
+  </div>
+  <div class="row"><button id="retry" hidden>Retry cleanup</button><button id="upscale" aria-pressed="false">Upscale 2×</button><button id="useOriginal">Use original</button><button id="useClean" class="primary">Use cleaned photo</button></div>
+</dialog>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const months = ['January','April','June','September','December'];
+const mobile = matchMedia('(pointer: coarse)').matches;
+const video = $('inputVideo');
+const canvas = $('preview');
+const CDN = 'https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/';
+const frameDefaults = { zoom:100, x:0, y:0 };
+const lookDefaults = month => month === 'April'
+  ? { grain:25, softness:32, contrast:80, saturation:74 }
+  : { grain:0, softness:0, contrast:100, saturation:100 };
+const presets = Object.fromEntries(months.map(month => [month, {
+  settings:{...frameDefaults, ...lookDefaults(month)}, photo:null, bitmap:null, bundled:null
+}]));
+let month = months[0];
+let database;
+let cameraStream, activeCamera, recorder, downloadUrl, captureTrack, micStream;
+let cameraBusy = false, recordBusy = false, hasFrame = false, generation = 0;
+let renderCount = 0, fpsTick = 0, drawnFps = 0, fps = mobile ? 24 : 30;
+const desktopWidths = [1920, 1280, 960, 640], phoneWidths = [1280, 960, 640, 480];
+const widths = mobile ? phoneWidths : desktopWidths;
+let tier = 0, inferenceAverage = 0, samples = 0, nextFrameTime = 0;
+let session = null;
+const main = document.createElement('canvas'), subject = document.createElement('canvas');
+const mc = main.getContext('2d', {alpha:false}), sc = subject.getContext('2d');
+const modelInput = document.createElement('canvas');
+const modelInputContext = modelInput.getContext('2d',{alpha:false});
+function cameraInput() {
+  if (!tier) return video;
+  const scale = Math.min(1,widths[tier]/Math.max(video.videoWidth,video.videoHeight));
+  if (scale === 1) return video;
+  const w = Math.max(1,Math.round(video.videoWidth*scale));
+  const h = Math.max(1,Math.round(video.videoHeight*scale));
+  if (modelInput.width !== w || modelInput.height !== h) {
+    modelInput.width = w;
+    modelInput.height = h;
+  }
+  modelInputContext.drawImage(video,0,0,w,h);
+  return modelInput;
+}
+const sliders = {};
+
+function notify(message, error = false) {
+  $('notice').textContent = message;
+  $('notice').classList.toggle('error', error);
+}
+function makeSliders(group, definitions) {
+  for (const [key, name, min, max] of definitions) {
+    const label = document.createElement('label');
+    label.className = 'slider';
+    label.innerHTML = '<span></span><input type="range"><output></output>';
+    const [caption, input, value] = label.children;
+    caption.textContent = name;
+    Object.assign(input, {min, max, step:1});
+    input.addEventListener('input', () => {
+      presets[month].settings[key] = Number(input.value);
+      value.textContent = input.value + '%';
+      saveSettings(month);
+      if (!cameraStream) draw();
+    });
+    sliders[key] = {input,value};
+    $(group).append(label);
+  }
+}
+makeSliders('framing', [['zoom','Zoom',100,250],['x','Horizontal',-100,100],['y','Vertical',-100,100]]);
+makeSliders('look', [['grain','Grain',0,100],['softness','Softness',0,100],['contrast','Contrast',0,150],['saturation','Saturation',0,150]]);
+for (const name of months) {
+  const button = document.createElement('button');
+  button.className = 'month';
+  button.dataset.month = name;
+  button.setAttribute('aria-label', name + ' 2026');
+  button.innerHTML = '<span><span class="long"></span><span class="short"></span><small>2026</small></span><i aria-hidden="true"></i>';
+  button.querySelector('.long').textContent = name;
+  button.querySelector('.short').textContent = name.slice(0,3);
+  button.onclick = () => { month = name; refreshPreset(); draw(); };
+  $('months').append(button);
+}
+function refreshPreset() {
+  const preset = presets[month];
+  const background = preset.photo || preset.bundled?.photo;
+  for (const button of $('months').children) {
+    button.setAttribute('aria-pressed', button.dataset.month === month);
+    const item = presets[button.dataset.month];
+    button.dataset.photo = Boolean(item.photo || item.bundled);
+  }
+  for (const [key,{input,value}] of Object.entries(sliders)) {
+    input.value = preset.settings[key];
+    value.textContent = input.value + '%';
+  }
+  for (const key of ['zoom','x','y']) sliders[key].input.disabled = !background;
+  $('resetFrame').disabled = !background;
+  $('photoName').textContent = background?.name || 'No room photo for this month.';
+  $('review').disabled = !background;
+  $('remove').disabled = !preset.photo;
+  $('remove').textContent = preset.photo && preset.bundled ? 'Use site photo' : 'Remove photo';
+  $('upload').textContent = background ? 'Replace room photo' : 'Upload room photo';
+  $('idle').classList.toggle('photo', Boolean(background));
+}
+function saveSettings(name) {
+  try {
+    localStorage.setItem('roomframe.settings.' + name, JSON.stringify(presets[name].settings));
+  } catch {
+    $('save').textContent = 'Settings available for this session';
+  }
+}
+for (const [id, defaults] of [['resetFrame',()=>frameDefaults],['resetLook',()=>lookDefaults(month)]]) {
+  $(id).onclick = () => {
+    Object.assign(presets[month].settings, defaults());
+    saveSettings(month);
+    refreshPreset();
+    draw();
+  };
+}
+function openDatabase() {
+  return new Promise((resolve,reject) => {
+    const request = indexedDB.open('roomframe',1);
+    request.onupgradeneeded = () => request.result.createObjectStore('rooms');
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+    request.onblocked = () => reject(new Error('Browser storage is blocked.'));
+  });
+}
+function readPhoto(name) {
+  return new Promise((resolve,reject) => {
+    const request = database.transaction('rooms').objectStore('rooms').get(name);
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+function persistPhoto(name, photo) {
+  return new Promise((resolve,reject) => {
+    const transaction = database.transaction('rooms','readwrite');
+    const rooms = transaction.objectStore('rooms');
+    if (photo) rooms.put(photo,name); else rooms.delete(name);
+    transaction.oncomplete = resolve;
+    transaction.onabort = () => reject(transaction.error);
+  });
+}
+async function loadImage(blob) {
+  if ('createImageBitmap' in window) {
+    try { return await createImageBitmap(blob); } catch { /* Try the browser's image decoder. */ }
+  }
+  const url = URL.createObjectURL(blob);
+  try {
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    return image;
+  } finally { URL.revokeObjectURL(url); }
+}
+function makeCanvas(width,height) {
+  const result = document.createElement('canvas');
+  result.width = width;
+  result.height = height;
+  return result;
+}
+function toBlob(source, type = 'image/jpeg', quality = .94) {
+  return new Promise((resolve,reject) => source.toBlob(blob => {
+    if (blob) resolve(blob); else reject(new Error('The image could not be exported.'));
+  },type,quality));
+}
+async function loadSitePhoto(name) {
+  for (const ext of ['png','jpg','jpeg','webp']) {
+    for (const stem of [name,name.toLowerCase()]) {
+      const filename = stem + '.' + ext;
+      try {
+        const response = await fetch('./' + filename);
+        if (!response.ok || response.headers.get('content-type')?.includes('text/html')) continue;
+        const original = await response.blob();
+        const bitmap = await loadImage(original);
+        presets[name].bundled = {photo:{name:filename,original,cleaned:null},bitmap};
+        refreshPreset();
+        if (name === month) draw();
+        return;
+      } catch { /* Try the next supported spelling or format. */ }
+    }
+  }
+}
+async function restore() {
+  $('upload').disabled = true;
+  try {
+    for (const name of months) {
+      const saved = JSON.parse(localStorage.getItem('roomframe.settings.' + name) || '{}');
+      if (name === 'April') {
+        const previousDefaults = [
+          {grain:42,softness:37,contrast:66,saturation:57},
+          {grain:19,softness:23,contrast:83,saturation:76}
+        ];
+        if (previousDefaults.some(look => Object.entries(look).every(([key,value]) => saved[key] === value))) {
+          Object.assign(saved,lookDefaults(name));
+        }
+      }
+      for (const key of Object.keys(presets[name].settings)) {
+        if (Number.isFinite(saved[key])) presets[name].settings[key] = saved[key];
+      }
+    }
+  } catch { $('save').textContent = 'Settings storage unavailable'; }
+  try {
+    database = await openDatabase();
+    const settled = await Promise.allSettled(months.map(async name => {
+      const photo = await readPhoto(name);
+      if (photo) {
+        const bitmap = await loadImage(photo.active);
+        Object.assign(presets[name], {photo,bitmap});
+      }
+    }));
+    if (settled.some(result => result.status === 'rejected')) throw new Error('A preset could not be restored.');
+    if ($('save').textContent === 'Loading presets…') $('save').textContent = 'Saved in this browser';
+  } catch { $('save').textContent = database ? 'Some photos could not be restored' : 'Photos available for this session'; }
+  refreshPreset();
+  $('upload').disabled = false;
+  draw();
+}
+const display = canvas.getContext('2d', {alpha:false});
+function makeRenderer(fragment, alpha = false) {
+  const surface = document.createElement('canvas');
+  const gl = surface.getContext('webgl', {
+    alpha, premultipliedAlpha:false, antialias:false, preserveDrawingBuffer:true
+  });
+  if (!gl) return null;
+  function shader(type, source) {
+    const result = gl.createShader(type);
+    gl.shaderSource(result,source);
+    gl.compileShader(result);
+    if (!gl.getShaderParameter(result,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(result));
+    return result;
+  }
+  const program = gl.createProgram();
+  gl.attachShader(program,shader(gl.VERTEX_SHADER,`
+    attribute vec2 point;
+    varying vec2 uv;
+    void main() { gl_Position = vec4(point,0.,1.); uv = point * vec2(.5,-.5) + .5; }
+  `));
+  gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fragment));
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+  const buffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const point = gl.getAttribLocation(program,'point');
+  gl.enableVertexAttribArray(point);
+  gl.vertexAttribPointer(point,2,gl.FLOAT,false,0,0);
+
+  function texture(index, sampler) {
+    gl.activeTexture(gl.TEXTURE0 + index);
+    gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.uniform1i(gl.getUniformLocation(program,sampler),index);
+    return image => {
+      gl.activeTexture(gl.TEXTURE0 + index);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
+    };
+  }
+  function resize(width,height) {
+    if (surface.width !== width || surface.height !== height) {
+      surface.width = width;
+      surface.height = height;
+      gl.viewport(0,0,width,height);
+    }
+  }
+  return {surface,gl,program,texture,resize};
+}
+function makeEffects() {
+  const renderer = makeRenderer(`
+    precision highp float;
+    varying vec2 uv;
+    uniform sampler2D scene;
+    uniform vec2 stepSize;
+    uniform float grain, contrast, saturation, tick;
+    void main() {
+      vec3 rgb = texture2D(scene,uv).rgb;
+      if (stepSize.x > 0.) {
+        rgb = rgb * .36
+            + (texture2D(scene,uv+vec2(stepSize.x,0.)).rgb + texture2D(scene,uv-vec2(stepSize.x,0.)).rgb
+            + texture2D(scene,uv+vec2(0.,stepSize.y)).rgb + texture2D(scene,uv-vec2(0.,stepSize.y)).rgb) * .16;
+      }
+      float gray = dot(rgb,vec3(.2126,.7152,.0722));
+      rgb = mix(vec3(gray),rgb,saturation);
+      rgb = (rgb-.5)*contrast+.5;
+      vec2 cell = floor(gl_FragCoord.xy);
+      float noise = fract(52.9829189 * fract(dot(cell + tick * vec2(7.,17.),vec2(.06711056,.00583715))));
+      float shadows = mix(1.30,.40,smoothstep(.10,.85,gray));
+      gl_FragColor = vec4(rgb + (noise-.5)*grain*shadows,1.);
+    }
+  `);
+  if (!renderer) return null;
+  const {surface,gl,program,texture,resize} = renderer;
+  const uploadScene = texture(0,'scene');
+  const uniforms = Object.fromEntries(['stepSize','grain','contrast','saturation','tick'].map(name=>[name,gl.getUniformLocation(program,name)]));
+  return settings => {
+    if (gl.isContextLost()) return null;
+    resize(main.width,main.height);
+    const softness = settings.softness * .000031;
+    gl.uniform2f(uniforms.stepSize,softness,softness * 1.5);
+    gl.uniform1f(uniforms.grain,settings.grain * .0028);
+    gl.uniform1f(uniforms.contrast,settings.contrast / 100);
+    gl.uniform1f(uniforms.saturation,settings.saturation / 100);
+    gl.uniform1f(uniforms.tick,Math.floor(performance.now()/34)%127);
+    uploadScene(main);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    return surface;
+  };
+}
+let effects;
+try { effects = makeEffects(); } catch (error) { console.warn(error); }
+function makeMatte() {
+  const renderer = makeRenderer(`
+    precision mediump float;
+    varying vec2 uv;
+    uniform sampler2D cameraFrame, confidence;
+    uniform vec2 modelStep;
+    uniform vec4 crop;
+    float guidedSample(vec2 at, vec3 center, inout float totalWeight) {
+      vec3 delta = texture2D(cameraFrame,at).rgb - center;
+      float weight = 1. / (1. + 48. * dot(delta,delta));
+      totalWeight += weight;
+      return weight * texture2D(confidence,at).a;
+    }
+    void main() {
+      vec2 at = crop.xy + uv * crop.zw;
+      float alpha = texture2D(confidence,at).a;
+      if (alpha < .055) { gl_FragColor = vec4(0.); return; }
+      vec3 color = texture2D(cameraFrame,at).rgb;
+      if (alpha < .97) {
+        // Only refine ambiguous pixels. Nearby samples on the same side of a camera edge count more.
+        float weight = 2.;
+        float sum = alpha * 2.;
+        vec2 dx = vec2(modelStep.x,0.);
+        vec2 dy = vec2(0.,modelStep.y);
+        sum += guidedSample(at+dx,color,weight);
+        sum += guidedSample(at-dx,color,weight);
+        sum += guidedSample(at+dy,color,weight);
+        sum += guidedSample(at-dy,color,weight);
+        alpha = smoothstep(.12,.89,sum/weight);
+      }
+      gl_FragColor = vec4(color,alpha >= .97 ? 1. : alpha);
+    }
+  `,true);
+  if (!renderer) return null;
+  const {surface,gl,program,texture,resize} = renderer;
+  const uploadFrame = texture(0,'cameraFrame'), uploadMask = texture(1,'confidence');
+  const crop = gl.getUniformLocation(program,'crop');
+  const step = gl.getUniformLocation(program,'modelStep');
+  return (results,w,h,rect,mirror,landscape) => {
+    if (gl.isContextLost()) return null;
+    resize(w,h);
+    uploadFrame(results.image);
+    uploadMask(results.segmentationMask);
+    const [left,top,width,height] = rect;
+    gl.uniform4f(crop,mirror ? (w-left)/width : -left/width,-top/height,mirror ? -w/width : w/width,h/height);
+    gl.uniform2f(step,.85/256,.85/(landscape ? 144 : 256));
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    return surface;
+  };
+}
+let refineMatte;
+try { refineMatte = makeMatte(); } catch (error) { console.warn(error); }
+const noiseTiles = Array.from({length:5}, () => {
+  const tile = makeCanvas(128,128);
+  const ctx = tile.getContext('2d'), data = ctx.createImageData(128,128);
+  for (let i=0;i<data.data.length;i+=4) {
+    const value = Math.random() * 255;
+    data.data.set([value,value,value,255],i);
+  }
+  ctx.putImageData(data,0,0);
+  return tile;
+});
+function cover(ctx,image,w,h,zoom=100,x=0,y=0) {
+  const iw = image.videoWidth || image.width, ih = image.videoHeight || image.height;
+  const scale = Math.max(w/iw,h/ih)*zoom/100;
+  const dw = iw*scale, dh = ih*scale;
+  ctx.drawImage(image,(w-dw)*(1-x/100)/2,(h-dh)*(1-y/100)/2,dw,dh);
+}
+function setSize() {
+  const width = widths[tier], height = Math.round(width * 9 / 16);
+  for (const layer of [main,subject]) {
+    if (layer.width !== width || layer.height !== height) {
+      layer.width = width;
+      layer.height = height;
+    }
+  }
+  if (!recorder && (canvas.width !== width || canvas.height !== height)) {
+    canvas.width = width;
+    canvas.height = height;
+  }
+}
+function draw(results) {
+  if (results) {
+    setSize();
+    const {width:w,height:h} = subject;
+    // Mask and camera use the same crop transform, even for a portrait input.
+    const sourceWidth = video.videoWidth, sourceHeight = video.videoHeight;
+    const scale = Math.max(w/sourceWidth,h/sourceHeight);
+    const dw = sourceWidth*scale, dh = sourceHeight*scale;
+    const rect = [(w-dw)/2,(h-dh)/2,dw,dh];
+    const mirror = Boolean(activeCamera?.mirror);
+    const matte = refineMatte?.(results,w,h,rect,mirror,sourceWidth>=sourceHeight);
+    sc.clearRect(0,0,w,h);
+    if (matte) sc.drawImage(matte,0,0);
+    else {
+      sc.save();
+      if (mirror) { sc.translate(w,0); sc.scale(-1,1); }
+      sc.drawImage(results.segmentationMask,...rect);
+      sc.globalCompositeOperation = 'source-in';
+      sc.drawImage(results.image,...rect);
+      sc.restore();
+    }
+    hasFrame = true;
+  } else if (!cameraStream) {
+    setSize();
+  }
+  const preset = presets[month], look = preset.settings;
+  const bitmap = preset.bitmap || preset.bundled?.bitmap;
+  const {width:w,height:h} = main;
+  if (bitmap) cover(mc,bitmap,w,h,look.zoom,look.x,look.y);
+  else { mc.fillStyle = '#d6dfeb'; mc.fillRect(0,0,w,h); }
+  if (cameraStream && hasFrame) mc.drawImage(subject,0,0);
+  const styled = look.grain || look.softness || look.contrast !== 100 || look.saturation !== 100;
+  const filtered = styled ? effects?.(look) : null;
+  const dw = canvas.width, dh = canvas.height;
+  display.save();
+  if (styled && !filtered) {
+    display.filter = `blur(${look.softness*.024}px) contrast(${look.contrast}%) saturate(${look.saturation}%)`;
+    display.drawImage(main,0,0,dw,dh);
+    display.filter = 'none';
+    if (look.grain) {
+      display.globalAlpha = look.grain*.0015;
+      display.fillStyle = display.createPattern(noiseTiles[Math.floor(performance.now()/37)%noiseTiles.length],'repeat');
+      display.fillRect(0,0,dw,dh);
+    }
+  } else display.drawImage(filtered || main,0,0,dw,dh);
+  display.restore();
+}
+let modelPromise, pendingResult, queue = Promise.resolve();
+function getModel() {
+  if (modelPromise) return modelPromise;
+  modelPromise = new Promise((resolve,reject) => {
+    const script = document.createElement('script');
+    const timer = setTimeout(() => { script.remove(); reject(new Error('The background model timed out.')); },18000);
+    script.src = CDN + 'selfie_segmentation.js';
+    script.onload = async () => {
+      clearTimeout(timer);
+      let model;
+      let initTimer;
+      try {
+        model = new SelfieSegmentation({locateFile:file=>CDN+file});
+        model.setOptions({modelSelection:1});
+        model.onResults(result => pendingResult?.(result));
+        const timeout = new Promise((_,fail) => {
+          initTimer = setTimeout(()=>fail(new Error('The background model timed out.')),22000);
+        });
+        await Promise.race([model.initialize(),timeout]);
+        resolve(model);
+      } catch (error) { model?.close().catch(()=>{}); script.remove(); reject(error); }
+      finally { clearTimeout(initTimer); }
+    };
+    script.onerror = () => { clearTimeout(timer); script.remove(); reject(new Error('Could not download the background model.')); };
+    document.head.append(script);
+  }).catch(error => { modelPromise = null; throw error; });
+  return modelPromise;
+}
+function segment(image,callback,shouldRun=()=>true,modelSelection=1) {
+  const operation = queue.then(async () => {
+    if (!shouldRun()) return;
+    const model = await getModel();
+    if (!shouldRun()) return;
+    const start = performance.now();
+    model.setOptions({modelSelection});
+    pendingResult = callback;
+    try { await model.send({image}); }
+    finally { pendingResult = null; }
+    return performance.now()-start;
+  });
+  queue = operation.catch(()=>{});
+  return operation;
+}
+function syncCameraUI() {
+  $('camera').textContent = cameraStream ? 'Stop camera' : 'Start camera';
+  $('camera').disabled = cameraBusy || recordBusy || Boolean(recorder);
+  $('device').disabled = cameraBusy || recordBusy || Boolean(recorder);
+  $('record').disabled = cameraBusy || recordBusy || !cameraStream || !hasFrame;
+  $('live').classList.toggle('on',Boolean(cameraStream && hasFrame));
+  $('idle').hidden = Boolean(cameraStream && hasFrame);
+  $('previewLabel').textContent = cameraStream && hasFrame ? 'Live preview' : 'Preview';
+  if (!cameraStream) $('readout').textContent = 'Camera off';
+}
+function stopCamera() {
+  generation++;
+  for (const track of cameraStream?.getTracks() || []) track.stop();
+  cameraStream = null;
+  video.srcObject = null;
+  hasFrame = false;
+  syncCameraUI();
+  draw();
+}
+function mediaError(error) {
+  if (!isSecureContext || !navigator.mediaDevices) return 'Open the app on an HTTPS website or localhost to use the camera and microphone.';
+  if (error.name === 'NotAllowedError') return 'Allow camera or microphone access in your browser and try again.';
+  if (error.name === 'NotFoundError' || error.name === 'OverconstrainedError') return 'The selected camera or microphone could not be found.';
+  if (error.name === 'NotReadableError') return 'The camera or microphone is busy or unavailable.';
+  return error.message || 'The media device could not be started.';
+}
+async function listCameras(selected) {
+  try {
+    const cameras = (await navigator.mediaDevices.enumerateDevices()).filter(device=>device.kind==='videoinput' && device.deviceId);
+    const menu = $('device');
+    while (menu.options.length > 2) menu.remove(2);
+    cameras.forEach((device,index) => menu.add(new Option(device.label || 'Camera '+(index+1),'id:'+device.deviceId)));
+    if ([...menu.options].some(option=>option.value===selected)) menu.value = selected;
+  } catch { /* Facing-mode choices are still available. */ }
+}
+async function startCamera() {
+  const selected = $('device').value;
+  cameraBusy = true;
+  syncCameraUI();
+  notify('Starting camera and loading background removal…');
+  $('readout').textContent = 'Starting…';
+  try {
+    if (!navigator.mediaDevices?.getUserMedia) throw new Error('Camera access is unavailable.');
+    const settings = selected.startsWith('id:') ? {deviceId:{exact:selected.slice(3)}} :
+      {facingMode:selected === 'rear' ? {exact:'environment'} : {ideal:'user'}};
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video:{...settings,width:{ideal:widths[0]},height:{ideal:widths[0]*9/16},frameRate:{ideal:30,max:30}},audio:false
+    });
+    const track = cameraStream.getVideoTracks()[0];
+    const facing = track.getSettings().facingMode;
+    activeCamera = {mirror:facing ? facing==='user' : selected!=='rear'};
+    track.addEventListener('ended',() => {
+      if (cameraStream?.getVideoTracks()[0] !== track) return;
+      if (recorder?.state === 'recording') recorder.stop();
+      stopCamera();
+      notify('The camera disconnected.',true);
+    },{once:true});
+    video.srcObject = cameraStream;
+    await video.play();
+    await getModel();
+    void listCameras(selected);
+    tier = 0;
+    fps = mobile ? 24 : 30;
+    inferenceAverage = samples = renderCount = drawnFps = nextFrameTime = 0;
+    fpsTick = performance.now();
+    const token = ++generation;
+    notify('');
+    requestAnimationFrame(time=>cameraLoop(token,time));
+  } catch (error) {
+    stopCamera();
+    notify(mediaError(error),true);
+  } finally { cameraBusy = false; syncCameraUI(); }
+}
+let lastVideoTime = -1;
+async function cameraLoop(token,time) {
+  if (!cameraStream || token !== generation) return;
+  if (time >= nextFrameTime - 2 && video.readyState >= 2 && (lastVideoTime !== video.currentTime || !hasFrame)) {
+    lastVideoTime = video.currentTime;
+    nextFrameTime = Math.max(time,nextFrameTime) + 1000/fps;
+    try {
+      const elapsed = await segment(cameraInput(),result => {
+        const first = !hasFrame;
+        draw(result);
+        if (first) {
+          syncCameraUI();
+          $('readout').textContent = main.height+'p';
+        }
+        renderCount++;
+      },() => token === generation, video.videoWidth >= video.videoHeight ? 1 : 0);
+      if (token !== generation) return;
+      if (elapsed != null) {
+        samples++;
+        inferenceAverage = inferenceAverage ? inferenceAverage*.85 + elapsed*.15 : elapsed;
+        const budget = 1000/fps;
+        const badlyBehind = samples >= 4 && inferenceAverage > budget*1.8;
+        const consistentlyBehind = samples >= 15 && inferenceAverage > budget*.92;
+        if ((badlyBehind || consistentlyBehind) && (tier < widths.length - 1 || fps > 12)) {
+          if (tier < widths.length - 1) tier++;
+          else fps = Math.max(12,fps-4);
+          samples = 0;
+          inferenceAverage = 0;
+        }
+      }
+      if (time - fpsTick >= 1000) {
+        drawnFps = Math.round(renderCount*1000/(time-fpsTick));
+        renderCount = 0;
+        fpsTick = time;
+        const resolution = (recorder ? canvas : main).height;
+        const adaptive = recorder && main.height !== canvas.height ? ' · adaptive processing' : '';
+        $('readout').textContent = resolution+'p · '+drawnFps+' fps'+adaptive;
+      }
+    } catch (error) {
+      if (token !== generation) return;
+      if (recorder?.state === 'recording') recorder.stop();
+      stopCamera();
+      notify('Background removal stopped. '+mediaError(error),true);
+      return;
+    }
+  }
+  requestAnimationFrame(next=>cameraLoop(token,next));
+}
+$('camera').onclick = () => {
+  if (cameraStream) { stopCamera(); notify(''); } else void startCamera();
+};
+$('device').onchange = () => {
+  if (cameraStream) { stopCamera(); void startCamera(); }
+};
+function fillRoomWorker() {
+  self.onmessage = ({data:{pixels,mask,width,height}}) => {
+    const levels = [{pixels,mask,width,height}];
+    // Solve coarse levels first so large holes inherit color from the entire boundary.
+    while (Math.max(width,height) > 24 && Math.min(width,height) > 2) {
+      const from = levels.at(-1);
+      width = Math.ceil(width/2);
+      height = Math.ceil(height/2);
+      const next = {width,height,pixels:new Uint8ClampedArray(width*height*4),mask:new Uint8Array(width*height)};
+      for (let y=0;y<height;y++) for (let x=0;x<width;x++) {
+        const to = y*width+x, rgb = [0,0,0];
+        let count = 0;
+        for (let dy=0;dy<2;dy++) for (let dx=0;dx<2;dx++) {
+          const ix=x*2+dx, iy=y*2+dy, at=iy*from.width+ix;
+          if (ix>=from.width || iy>=from.height || from.mask[at]) continue;
+          for (let c=0;c<3;c++) rgb[c]+=from.pixels[at*4+c];
+          count++;
+        }
+        next.mask[to] = count ? 0 : 1;
+        for (let c=0;c<3;c++) next.pixels[to*4+c]=count ? rgb[c]/count : 0;
+      }
+      levels.push(next);
+    }
+    let parent;
+    for (let l=levels.length-1;l>=0;l--) {
+      const layer = levels[l], {width:w,height:h} = layer;
+      const fill = [];
+      for (let i=0;i<layer.mask.length;i++) if (layer.mask[i]) fill.push(i);
+      const values = new Float32Array(layer.pixels);
+      for (const i of fill) {
+        const at = parent ? (Math.floor(Math.floor(i/w)/2)*parent.width+Math.floor((i%w)/2))*4 : 0;
+        for (let c=0;c<3;c++) values[i*4+c] = parent ? parent.values[at+c] : 128;
+      }
+      for (let pass=0;pass<(parent ? 15 : 65);pass++) {
+        for (let k=0;k<fill.length;k++) {
+          const i = fill[pass%2 ? fill.length-k-1 : k];
+          const x=i%w, y=Math.floor(i/w), at=i*4;
+          const left=x ? at-4 : at, right=x+1<w ? at+4 : at;
+          const top=y ? at-w*4 : at, bottom=y+1<h ? at+w*4 : at;
+          for (let c=0;c<3;c++) {
+            values[at+c] = (values[left+c] + values[right+c] + values[top+c] + values[bottom+c])*.25;
+          }
+        }
+      }
+      parent = {width:w,values};
+    }
+    const result = new Uint8ClampedArray(parent.values);
+    for (let i=3;i<result.length;i+=4) result[i]=255;
+    self.postMessage(result,[result.buffer]);
+  };
+}
+async function fillRoom(original,maskCanvas) {
+  const workWidth = maskCanvas.width, workHeight = maskCanvas.height;
+  const maskCtx = maskCanvas.getContext('2d',{willReadFrequently:true});
+  const alpha = maskCtx.getImageData(0,0,workWidth,workHeight).data;
+  let foreground = 0;
+  for (let i=3;i<alpha.length;i+=4) if (alpha[i] > 70) foreground++;
+  if (foreground < alpha.length/4*.0015) return null;
+
+  const margin = Math.max(4,Math.round(Math.max(workWidth,workHeight)*.009));
+  const expanded = makeCanvas(workWidth,workHeight);
+  const context = expanded.getContext('2d',{willReadFrequently:true});
+  for (let angle=0;angle < Math.PI*2;angle+=Math.PI/6) {
+    context.drawImage(maskCanvas,Math.round(Math.cos(angle)*margin),Math.round(Math.sin(angle)*margin));
+  }
+  const grow = context.getImageData(0,0,workWidth,workHeight);
+  const mask = new Uint8Array(workWidth*workHeight);
+  let masked = 0;
+  for (let i=0;i<mask.length;i++) {
+    mask[i] = grow.data[i*4+3]>70 ? 1 : 0;
+    masked += mask[i];
+  }
+  if (masked > mask.length*.88) throw new Error('The person covers most of the photo. Try a wider room photo with more visible background.');
+  const sample = makeCanvas(workWidth,workHeight);
+  const sampleCtx = sample.getContext('2d',{willReadFrequently:true});
+  sampleCtx.drawImage(original,0,0,workWidth,workHeight);
+  const {data:pixels} = sampleCtx.getImageData(0,0,workWidth,workHeight);
+  const url = URL.createObjectURL(new Blob(['('+fillRoomWorker.toString()+')()'],{type:'text/javascript'}));
+  let worker;
+  let filled;
+  try {
+    worker = new Worker(url);
+    filled = await new Promise((resolve,reject) => {
+      worker.onmessage = event=>resolve(event.data);
+      worker.onerror = ()=>reject(new Error('The photo fill could not finish.'));
+      worker.postMessage({pixels,mask,width:workWidth,height:workHeight},[pixels.buffer,mask.buffer]);
+    });
+  } finally { worker?.terminate(); URL.revokeObjectURL(url); }
+  sampleCtx.putImageData(new ImageData(filled,workWidth,workHeight),0,0);
+  // Keep the upload at its original working resolution outside the repaired area.
+  for (let i=0;i<grow.data.length;i+=4) {
+    grow.data[i+3] = Math.max(0,Math.min(255,(grow.data[i+3]-60)*3));
+  }
+  context.putImageData(grow,0,0);
+  sampleCtx.globalCompositeOperation = 'destination-in';
+  sampleCtx.drawImage(expanded,0,0);
+  const result = makeCanvas(original.width,original.height);
+  const rc = result.getContext('2d');
+  rc.drawImage(original,0,0);
+  rc.imageSmoothingQuality = 'high';
+  rc.drawImage(sample,0,0,result.width,result.height);
+  return toBlob(result);
+}
+function setPhotoPreviews(draft, original, cleaned) {
+  for (const url of draft.urls) URL.revokeObjectURL(url);
+  draft.urls = [URL.createObjectURL(original),URL.createObjectURL(cleaned)];
+  $('originalPreview').src = draft.urls[0];
+  $('cleanPreview').src = draft.urls[1];
+}
+function photoButtons(draft) {
+  $('retry').hidden = !draft.failed;
+  $('retry').disabled = draft.busy;
+  $('useOriginal').disabled = draft.busy;
+  $('useClean').disabled = draft.busy || !draft.cleaned;
+  $('upscale').disabled = draft.busy;
+  $('upscale').setAttribute('aria-pressed',String(draft.upscaled));
+  $('upscale').textContent = draft.upscaled ? 'Undo 2× upscale' : 'Upscale 2×';
+}
+async function cleanPhoto(draft) {
+  draft.busy = true;
+  draft.failed = false;
+  photoButtons(draft);
+  $('photoStatus').textContent = 'Detecting people and filling the background…';
+  try {
+    const image = await loadImage(draft.original);
+    const scale = Math.min(1,720/Math.max(image.width,image.height));
+    const w = Math.max(1,Math.round(image.width*scale)), h = Math.max(1,Math.round(image.height*scale));
+    const source = makeCanvas(Math.max(w,h),Math.max(w,h));
+    const left = (source.width-w)/2, top = (source.height-h)/2;
+    const sourceCtx = source.getContext('2d');
+    sourceCtx.fillStyle = '#808080';
+    sourceCtx.fillRect(0,0,source.width,source.height);
+    sourceCtx.drawImage(image,left,top,w,h);
+    const mask = makeCanvas(w,h);
+    await segment(source,({segmentationMask}) => {
+      const mw = segmentationMask.width, mh = segmentationMask.height;
+      const xRatio = mw/source.width, yRatio = mh/source.height;
+      mask.getContext('2d',{willReadFrequently:true}).drawImage(segmentationMask,left*xRatio,top*yRatio,w*xRatio,h*yRatio,0,0,w,h);
+    },()=>session === draft,0);
+    if (session !== draft) { image.close?.(); return; }
+    try { draft.cleaned = await fillRoom(image,mask); }
+    finally { image.close?.(); }
+    if (session !== draft) return;
+    setPhotoPreviews(draft,draft.original,draft.cleaned || draft.original);
+    $('photoStatus').textContent = draft.cleaned ?
+      'Compare the repair with the original before applying it.' :
+      'No person detected. Use the original as your background.';
+  } catch (error) {
+    if (session !== draft) return;
+    draft.failed = true;
+    $('photoStatus').textContent = 'Cleanup could not finish. '+(error.message || 'Try again or use the original.');
+  } finally {
+    draft.busy = false;
+    if (session === draft) photoButtons(draft);
+  }
+}
+function closeDraft() {
+  if (session) for (const url of session.urls) URL.revokeObjectURL(url);
+  session = null;
+  $('originalPreview').removeAttribute('src');
+  $('cleanPreview').removeAttribute('src');
+}
+$('photoDialog').addEventListener('close',closeDraft);
+$('closePhoto').onclick = ()=>$('photoDialog').close();
+$('retry').onclick = ()=>void cleanPhoto(session);
+function showPhoto(name, photo, runCleanup) {
+  session = {...photo,month:name,urls:[],upscaled:Boolean(photo.upscaled),busy:false,failed:false};
+  setPhotoPreviews(session,session.original,session.upscaled ? session.active : session.cleaned || session.original);
+  $('photoTitle').textContent = name + ' room photo';
+  $('photoStatus').textContent = session.upscaled ? 'The saved background is upscaled.' :
+    session.cleaned ? 'Compare the repair with the original before applying it.' : 'The original photo is available as your background.';
+  photoButtons(session);
+  $('photoDialog').showModal();
+  if (runCleanup) void cleanPhoto(session);
+}
+$('upload').onclick = ()=>$('photoFile').click();
+$('photoFile').onchange = async event => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (!file) return;
+  const name = month;
+  $('upload').disabled = true;
+  try {
+    const image = await loadImage(file);
+    const limit = mobile ? 1600 : 2560;
+    const scale = Math.min(1,limit/Math.max(image.width,image.height));
+    const source = makeCanvas(Math.max(1,Math.round(image.width*scale)),Math.max(1,Math.round(image.height*scale)));
+    const ctx = source.getContext('2d',{alpha:false});
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(image,0,0,source.width,source.height);
+    image.close?.();
+    const original = await toBlob(source);
+    showPhoto(name,{name:file.name,original,cleaned:null},true);
+  } catch { notify('The photo could not be opened. Try a JPEG, PNG or WebP image.',true); }
+  finally { $('upload').disabled = false; }
+};
+$('review').onclick = () => {
+  const preset = presets[month];
+  showPhoto(month,preset.photo || preset.bundled.photo,!preset.photo);
+};
+async function upscaledBlob(blob) {
+  const image = await loadImage(blob);
+  const ratio = Math.min(2,(mobile ? 3200 : 5120)/Math.max(image.width,image.height));
+  const result = makeCanvas(Math.round(image.width*ratio),Math.round(image.height*ratio));
+  const context = result.getContext('2d');
+  context.imageSmoothingQuality = 'high';
+  context.drawImage(image,0,0,result.width,result.height);
+  image.close?.();
+  return {blob:await toBlob(result),size:result.width+' × '+result.height};
+}
+$('upscale').onclick = async () => {
+  const draft = session;
+  draft.upscaled = !draft.upscaled;
+  draft.busy = true;
+  photoButtons(draft);
+  try {
+    if (draft.upscaled) {
+      const result = await upscaledBlob(draft.cleaned || draft.original);
+      if (session !== draft) return;
+      setPhotoPreviews(draft,draft.original,result.blob);
+      $('photoStatus').textContent = 'Upscaled preview · '+result.size;
+    } else {
+      setPhotoPreviews(draft,draft.original,draft.cleaned || draft.original);
+      $('photoStatus').textContent = 'Original resolution.';
+    }
+  } catch {
+    draft.upscaled = false;
+    if (session === draft) $('photoStatus').textContent = 'Upscaling failed. You can still apply the photo.';
+  } finally {
+    draft.busy = false;
+    if (session === draft) photoButtons(draft);
+  }
+};
+async function commitPhoto(name, photo) {
+  const bitmap = photo ? await loadImage(photo.active) : null;
+  try {
+    if (database) await persistPhoto(name,photo);
+    else throw new Error('Photo storage unavailable');
+  } catch {
+    $('save').textContent = 'Photo changes available for this session';
+    notify('The browser could not save the photo change. It will apply until you reload.',true);
+  }
+  presets[name].bitmap?.close?.();
+  Object.assign(presets[name],{photo,bitmap});
+  refreshPreset();
+  draw();
+}
+async function applyPhoto(useClean) {
+  const draft = session;
+  draft.busy = true;
+  $('closePhoto').disabled = true;
+  photoButtons(draft);
+  try {
+    let active = useClean ? draft.cleaned : draft.original;
+    if (draft.upscaled) active = (await upscaledBlob(active)).blob;
+    await commitPhoto(draft.month,{name:draft.name,original:draft.original,cleaned:draft.cleaned,
+      active,upscaled:draft.upscaled,usedClean:useClean});
+    if (session === draft) $('photoDialog').close();
+  } catch {
+    if (session === draft) $('photoStatus').textContent = 'The background could not be applied. Try again.';
+  } finally {
+    $('closePhoto').disabled = false;
+    draft.busy = false;
+    if (session === draft) photoButtons(draft);
+  }
+}
+$('photoDialog').addEventListener('cancel',event => {
+  if ($('closePhoto').disabled) event.preventDefault();
+});
+$('useClean').onclick = ()=>void applyPhoto(true);
+$('useOriginal').onclick = ()=>void applyPhoto(false);
+$('remove').onclick = async () => {
+  const button = $('remove');
+  button.disabled = $('review').disabled = $('upload').disabled = true;
+  try { await commitPhoto(month,null); }
+  finally { $('upload').disabled = false; refreshPreset(); }
+};
+function releaseRecordingTracks() {
+  captureTrack?.stop();
+  for (const track of micStream?.getTracks() || []) track.stop();
+  captureTrack = micStream = null;
+}
+async function startRecording() {
+  if (!window.MediaRecorder || !canvas.captureStream) {
+    notify('This browser cannot record a canvas. Try an up-to-date Chrome, Edge or Safari browser.',true);
+    return;
+  }
+  recordBusy = true;
+  syncCameraUI();
+  notify('Waiting for microphone access…');
+  let timer;
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({audio:true,video:false});
+    if (!cameraStream) throw new Error('Start the camera before recording.');
+    const stream = canvas.captureStream(fps);
+    captureTrack = stream.getVideoTracks()[0];
+    if (!captureTrack) throw new Error('Could not start video capture.');
+    for (const track of micStream.getAudioTracks()) stream.addTrack(track);
+    const types = ['video/webm;codecs=vp8,opus','video/mp4;codecs=avc1.420034,mp4a.40.2','video/mp4','video/webm',''];
+    const videoBitsPerSecond = canvas.height>=1080 ? 9_000_000 : canvas.height>=720 ? 5_000_000 : 2_800_000;
+    for (const type of types) {
+      if (type && !MediaRecorder.isTypeSupported(type)) continue;
+      try {
+        recorder = new MediaRecorder(stream,{...(type ? {mimeType:type} : {}),videoBitsPerSecond});
+        break;
+      } catch { /* The browser may support the container with a different codec. */ }
+    }
+    if (!recorder) throw new Error('No compatible recording format was available.');
+    const started = recorder, chunks = [];
+    let recordError = false;
+    started.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
+    started.onerror = () => { recordError = true; notify('Recording ended because of a browser error.',true); };
+    const startMonth = month;
+    started.onstop = () => {
+      clearInterval(timer);
+      const type = chunks[0]?.type || started.mimeType || 'video/webm';
+      const blob = new Blob(chunks,{type});
+      if (blob.size) {
+        if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+        downloadUrl = URL.createObjectURL(blob);
+        const link = $('download');
+        const ext = type.includes('mp4') ? 'mp4' : 'webm';
+        link.href = downloadUrl;
+        link.download = 'Timewarp-2026-'+startMonth+'-'+new Date().toISOString().replace(/[:.]/g,'-')+'.'+ext;
+        link.hidden = false;
+        if (!recordError) notify('Recording ready · '+ext.toUpperCase());
+      } else if (!recordError) notify('No video was captured. Try a longer recording.',true);
+      recorder = null;
+      recordBusy = false;
+      releaseRecordingTracks();
+      $('recTimer').hidden = true;
+      $('record').textContent = 'Record';
+      $('record').setAttribute('aria-pressed','false');
+      syncCameraUI();
+    };
+    started.start(1000);
+    const start = performance.now();
+    const update = () => {
+      const seconds = Math.floor((performance.now()-start)/1000);
+      $('recTimer').textContent = 'REC '+ Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+    };
+    update();
+    timer = setInterval(update,250);
+    $('recTimer').hidden = false;
+    $('record').textContent = 'Stop recording';
+    $('record').setAttribute('aria-pressed','true');
+    $('download').hidden = true;
+    notify('Recording video and microphone audio.');
+  } catch (error) {
+    recorder = null;
+    releaseRecordingTracks();
+    notify(mediaError(error),true);
+  } finally { recordBusy = false; syncCameraUI(); }
+}
+$('record').onclick = () => {
+  if (recorder?.state === 'recording') {
+    recordBusy = true;
+    recorder.stop();
+    syncCameraUI();
+  } else if (!recorder) void startRecording();
+};
+refreshPreset();
+syncCameraUI();
+void restore();
+for (const name of months) void loadSitePhoto(name);
+</script>
+</body>
+</html>
